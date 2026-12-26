@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShadowDev's – Official Website</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #09060f;
+    color: white;
+}
+
+header {
+    background: #130b20;
+    padding: 22px 5%;
+    border-bottom: 2px solid #842bc7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #b65cff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+nav a:hover {
+    color: #b65cff;
+}
+
+.hero {
+    padding: 120px 20px;
+    text-align: center;
+    background: radial-gradient(
+        ellipse at center,
+        #35105c,
+        #09060f 75%
+    );
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 75px);
+    margin-bottom: 15px;
+}
+
+.purple {
+    color: #b65cff;
+    text-shadow: 0 0 25px #842bc7;
+}
+
+.button {
+    display: inline-block;
+    background: #842bc7;
+    color: white;
+    padding: 16px 35px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: 0.2s;
+}
+
+.button:hover {
+    background: #a855f7;
+    box-shadow: 0 0 25px #842bc7;
+}
+
+section {
+    padding: 50px 8%;
+}
+
+.panel {
+    background: #170d25;
+    border: 1px solid #49216c;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #999;
+    border-top: 1px solid #49216c;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SHADOWDEV'S</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#games">Games</a>
+        <a href="#news">News</a>
+        <a href="#launcher">Launcher</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h1>SHADOWDEV'S
+        <span class="purple">SHOOTER</span>
+    </h1>
+
+    <a class="button" href="#games">
+        DISCOVER THE GAME
+    </a>
+</div>
+
+<section id="games">
+    <h2>OUR GAMES</h2>
+    <div class="panel">
+        <h2>ShadowDev's Shooter</h2>
+        <p>300 HP. Total chaos. Unlimited XD.</p>
+        <p>Development in progress.</p>
+    </div>
+</section>
+
+<section id="news">
+    <h2>NEWS</h2>
+    <div class="panel">
+        <h3>The beginning of ShadowDevs</h3>
+        <p>Welcome to our official website!</p>
+    </div>
+</section>
+
+<section id="launcher">
+    <h2>SHADOWDEV'S LAUNCHER</h2>
+    <div class="panel">
+        <h3>Coming soon</h3>
+        <p>The official ShadowDevs Launcher.</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 ShadowDevs | All rights reserved.
+</footer>
+
+</body>
+</html>
