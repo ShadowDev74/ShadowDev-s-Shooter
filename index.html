@@ -6,9 +6,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShadowDev's – Official Website</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+
 <style>
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -35,10 +42,15 @@ header {
     color: #b65cff;
 }
 
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin-right: 20px;
 }
 
 nav a:hover {
@@ -75,11 +87,18 @@ h1 {
     font-weight: bold;
     margin-top: 25px;
     transition: 0.2s;
+    border: none;
+    cursor: pointer;
 }
 
 .button:hover {
     background: #a855f7;
     box-shadow: 0 0 25px #842bc7;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 section {
@@ -93,11 +112,101 @@ section {
     padding: 30px;
 }
 
+.account-panel {
+    max-width: 500px;
+    margin: auto;
+}
+
+.account-title {
+    text-align: center;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.tab {
+    flex: 1;
+    background: #251338;
+    border: 1px solid #49216c;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.tab.active {
+    background: #842bc7;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+}
+
+input {
+    width: 100%;
+    background: #09060f;
+    border: 1px solid #49216c;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: 2px solid #b65cff;
+}
+
+.captcha {
+    margin-top: 22px;
+    overflow-x: auto;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.message {
+    margin-top: 20px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error {
+    color: #ff7777;
+}
+
+.success {
+    color: #8deba2;
+}
+
+.hidden {
+    display: none !important;
+}
+
 footer {
     text-align: center;
     padding: 30px;
     color: #999;
     border-top: 1px solid #49216c;
+}
+
+@media (max-width: 480px) {
+    section {
+        padding: 30px 12px;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 80px 15px;
+    }
 }
 </style>
 </head>
@@ -106,26 +215,34 @@ footer {
 
 <header>
     <div class="logo">SHADOWDEV'S</div>
+
     <nav>
         <a href="#">Home</a>
         <a href="#games">Games</a>
         <a href="#news">News</a>
         <a href="#launcher">Launcher</a>
+        <a href="#account" id="accountLink">Account</a>
     </nav>
 </header>
 
 <div class="hero">
-    <h1>SHADOWDEV'S
+    <h1>
+        SHADOWDEV'S
         <span class="purple">SHOOTER</span>
     </h1>
 
     <a class="button" href="#games">
         DISCOVER THE GAME
     </a>
+
+    <a class="button" href="#account">
+        CREATE AN ACCOUNT
+    </a>
 </div>
 
 <section id="games">
     <h2>OUR GAMES</h2>
+
     <div class="panel">
         <h2>ShadowDev's Shooter</h2>
         <p>300 HP. Total chaos. Unlimited XD.</p>
@@ -135,6 +252,7 @@ footer {
 
 <section id="news">
     <h2>NEWS</h2>
+
     <div class="panel">
         <h3>The beginning of ShadowDevs</h3>
         <p>Welcome to our official website!</p>
@@ -143,15 +261,342 @@ footer {
 
 <section id="launcher">
     <h2>SHADOWDEV'S LAUNCHER</h2>
+
     <div class="panel">
         <h3>Coming soon</h3>
         <p>The official ShadowDevs Launcher.</p>
     </div>
 </section>
 
+<section id="account">
+
+    <h2 class="account-title">
+        SHADOWDEV'S ACCOUNT
+    </h2>
+
+    <div class="panel account-panel">
+
+        <div id="authArea">
+
+            <div class="tabs">
+                <button class="tab active"
+                        id="loginTab"
+                        type="button"
+                        onclick="changeMode('login')">
+                    Sign In
+                </button>
+
+                <button class="tab"
+                        id="registerTab"
+                        type="button"
+                        onclick="changeMode('register')">
+                    Create Account
+                </button>
+            </div>
+
+            <form id="authForm">
+
+                <div id="nicknameArea" class="hidden">
+                    <label for="nickname">Nickname</label>
+                    <input
+                        id="nickname"
+                        type="text"
+                        minlength="3"
+                        maxlength="20"
+                        placeholder="Your nickname"
+                        autocomplete="nickname">
+                </div>
+
+                <label for="email">Email</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Your email address"
+                    autocomplete="email"
+                    required>
+
+                <label for="password">Password</label>
+
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                    required>
+
+                <div class="captcha">
+                    <div
+                        class="h-captcha"
+                        data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+                        data-theme="dark">
+                    </div>
+                </div>
+
+                <button
+                    class="button full-width"
+                    id="submitButton"
+                    type="submit">
+                    SIGN IN
+                </button>
+
+            </form>
+        </div>
+
+        <div id="profileArea" class="hidden">
+
+            <h2>
+                Welcome,
+                <span id="playerName" class="purple"></span>!
+            </h2>
+
+            <p>You are signed in to ShadowDev's.</p>
+
+            <button
+                class="button full-width"
+                id="logoutButton"
+                type="button">
+                SIGN OUT
+            </button>
+
+        </div>
+
+        <p id="message"
+           class="message"
+           role="status"
+           aria-live="polite"></p>
+
+    </div>
+</section>
+
 <footer>
     © 2026 ShadowDevs | All rights reserved.
 </footer>
+
+<script>
+
+const SUPABASE_URL =
+    "https://isktvbehzjktseinsyza.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+let mode = "login";
+let busy = false;
+
+const authForm = document.getElementById("authForm");
+const submitButton = document.getElementById("submitButton");
+
+function showMessage(text, success = false) {
+
+    const message = document.getElementById("message");
+
+    message.textContent = text;
+
+    message.className = success
+        ? "message success"
+        : "message error";
+}
+
+function resetCaptcha() {
+    if (window.hcaptcha) {
+        try {
+            window.hcaptcha.reset();
+        } catch (error) {
+            // CAPTCHA may still be loading.
+        }
+    }
+}
+
+function changeMode(newMode) {
+
+    if (busy) return;
+
+    mode = newMode;
+
+    const registering = mode === "register";
+
+    document.getElementById("nicknameArea")
+        .classList.toggle("hidden", !registering);
+
+    document.getElementById("nickname").required =
+        registering;
+
+    document.getElementById("password").minLength =
+        registering ? 12 : 1;
+
+    document.getElementById("password").autocomplete =
+        registering ? "new-password" : "current-password";
+
+    document.getElementById("loginTab")
+        .classList.toggle("active", !registering);
+
+    document.getElementById("registerTab")
+        .classList.toggle("active", registering);
+
+    submitButton.textContent = registering
+        ? "CREATE ACCOUNT"
+        : "SIGN IN";
+
+    showMessage("");
+    resetCaptcha();
+}
+
+authForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (busy) return;
+
+    if (!window.hcaptcha) {
+        showMessage("CAPTCHA is still loading.");
+        return;
+    }
+
+    let captchaToken;
+
+    try {
+        captchaToken = window.hcaptcha.getResponse();
+    } catch (error) {
+        showMessage("CAPTCHA is unavailable. Try again.");
+        return;
+    }
+
+    if (!captchaToken) {
+        showMessage("Please complete the CAPTCHA.");
+        return;
+    }
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const nickname = document.getElementById("nickname").value.trim();
+
+    if (mode === "register" && nickname.length < 3) {
+        showMessage("Nickname must contain at least 3 characters.");
+        return;
+    }
+
+    busy = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "PLEASE WAIT...";
+
+    try {
+
+        if (mode === "register") {
+
+            const { error } = await db.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    captchaToken: captchaToken,
+                    emailRedirectTo:
+                        new URL("./", window.location.href).href,
+                    data: {
+                        nickname: nickname
+                    }
+                }
+            });
+
+            if (error) throw error;
+
+            showMessage(
+                "Check your email for a confirmation link if registration was accepted.",
+                true
+            );
+
+            document.getElementById("password").value = "";
+
+        } else {
+
+            const { error } = await db.auth.signInWithPassword({
+                email: email,
+                password: password,
+                options: {
+                    captchaToken: captchaToken
+                }
+            });
+
+            if (error) throw error;
+
+            showMessage("Successfully signed in!", true);
+
+            authForm.reset();
+        }
+
+    } catch (error) {
+
+        showMessage(
+            error.message || "Authentication failed. Try again."
+        );
+
+    } finally {
+
+        busy = false;
+        submitButton.disabled = false;
+
+        submitButton.textContent =
+            mode === "register"
+                ? "CREATE ACCOUNT"
+                : "SIGN IN";
+
+        resetCaptcha();
+    }
+});
+
+function updateAccount(user) {
+
+    document.getElementById("authArea")
+        .classList.toggle("hidden", !!user);
+
+    document.getElementById("profileArea")
+        .classList.toggle("hidden", !user);
+
+    if (user) {
+
+        document.getElementById("playerName").textContent =
+            user.user_metadata?.nickname || "Player";
+
+        document.getElementById("accountLink").textContent =
+            "My Account";
+
+    } else {
+
+        document.getElementById("accountLink").textContent =
+            "Account";
+
+        document.getElementById("playerName").textContent = "";
+    }
+}
+
+document.getElementById("logoutButton")
+    .addEventListener("click", async function() {
+
+        try {
+
+            const { error } = await db.auth.signOut();
+
+            if (error) throw error;
+
+            showMessage("Successfully signed out.", true);
+
+            resetCaptcha();
+
+        } catch (error) {
+
+            showMessage(error.message || "Sign out failed.");
+        }
+    });
+
+db.auth.onAuthStateChange((event, session) => {
+    updateAccount(session?.user || null);
+});
+
+</script>
 
 </body>
 </html>
