@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>ShadowDev's – Official Website</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
@@ -86,9 +87,9 @@ button, .button {
     text-decoration: none;
     font-weight: bold;
     margin-top: 20px;
-    transition: 0.2s;
     border: none;
     cursor: pointer;
+    transition: 0.2s;
 }
 
 button:hover, .button:hover {
@@ -186,6 +187,12 @@ input:focus {
     color: #8deba2;
 }
 
+.hint {
+    font-size: 13px;
+    color: #aaaaaa;
+    line-height: 1.5;
+}
+
 [hidden] {
     display: none !important;
 }
@@ -216,6 +223,7 @@ footer {
 <body>
 
 <header>
+
     <div class="logo">SHADOWDEV'S</div>
 
     <nav>
@@ -225,9 +233,11 @@ footer {
         <a href="#launcher">Launcher</a>
         <a href="#account" id="accountLink">Account</a>
     </nav>
+
 </header>
 
 <div class="hero">
+
     <h1>
         SHADOWDEV'S
         <span class="purple">SHOOTER</span>
@@ -240,34 +250,51 @@ footer {
     <a class="button" href="#account">
         MY ACCOUNT
     </a>
+
 </div>
 
 <section id="games">
+
     <h2>OUR GAMES</h2>
 
     <div class="panel">
+
         <h2>ShadowDev's Shooter</h2>
+
         <p>300 HP. Total chaos. Unlimited XD.</p>
+
         <p>Development in progress.</p>
+
     </div>
+
 </section>
 
 <section id="news">
+
     <h2>NEWS</h2>
 
     <div class="panel">
+
         <h3>The beginning of ShadowDevs</h3>
+
         <p>Welcome to our official website!</p>
+
     </div>
+
 </section>
 
 <section id="launcher">
+
     <h2>SHADOWDEV'S LAUNCHER</h2>
 
     <div class="panel">
+
         <h3>Coming soon</h3>
+
         <p>The official ShadowDevs Launcher.</p>
+
     </div>
+
 </section>
 
 <section id="account">
@@ -300,7 +327,9 @@ footer {
 
                 <div id="nicknameArea" hidden>
 
-                    <label for="nickname">Nickname</label>
+                    <label for="nickname">
+                        Nickname
+                    </label>
 
                     <input id="nickname"
                            type="text"
@@ -349,6 +378,11 @@ footer {
                 SIGN IN WITH PASSKEY
             </button>
 
+            <p class="hint" id="passkeyHint">
+                Complete the CAPTCHA before signing
+                in with a password or Passkey.
+            </p>
+
         </div>
 
         <div id="profileArea" hidden>
@@ -362,6 +396,11 @@ footer {
             <p>You are signed in to ShadowDev's.</p>
 
             <h3>Account Security</h3>
+
+            <p class="hint">
+                Create a Passkey to sign in using
+                Face ID, Touch ID or Windows Hello.
+            </p>
 
             <button id="createPasskey"
                     class="full-width passkey"
@@ -447,13 +486,19 @@ function resetCaptcha() {
 function getCaptchaToken() {
 
     if (!window.hcaptcha) {
-        throw new Error("CAPTCHA is still loading.");
+
+        throw new Error(
+            "CAPTCHA is still loading."
+        );
     }
 
     const token = window.hcaptcha.getResponse();
 
     if (!token) {
-        throw new Error("Please complete the CAPTCHA.");
+
+        throw new Error(
+            "Please complete the CAPTCHA first."
+        );
     }
 
     return token;
@@ -469,10 +514,14 @@ function checkPasskeySupport() {
         );
     }
 
-    if (typeof client.auth.signInWithPasskey !== "function" ||
-        typeof client.auth.registerPasskey !== "function") {
+    if (
+        typeof client.auth.signInWithPasskey !== "function" ||
+        typeof client.auth.registerPasskey !== "function"
+    ) {
 
-        throw new Error("Passkey API is unavailable.");
+        throw new Error(
+            "Passkey API is unavailable."
+        );
     }
 }
 
@@ -485,6 +534,7 @@ function changeMode(newMode) {
     const registering = mode === "register";
 
     $("nicknameArea").hidden = !registering;
+
     $("nickname").required = registering;
 
     $("password").minLength = registering ? 12 : 1;
@@ -507,7 +557,10 @@ function changeMode(newMode) {
 
     $("passkeyLogin").hidden = registering;
 
+    $("passkeyHint").hidden = registering;
+
     showMessage("");
+
     resetCaptcha();
 }
 
@@ -531,7 +584,9 @@ $("authForm").addEventListener(
             const captchaToken = getCaptchaToken();
 
             const email = $("email").value.trim();
+
             const password = $("password").value;
+
             const nickname = $("nickname").value.trim();
 
             if (mode === "register") {
@@ -555,10 +610,7 @@ $("authForm").addEventListener(
                             captchaToken,
 
                             emailRedirectTo:
-                                new URL(
-                                    "./",
-                                    window.location.href
-                                ).href,
+                                "https://shadowdev74.github.io/ShadowDev-s-Shooter/",
 
                             data: {
                                 nickname
@@ -618,6 +670,9 @@ $("authForm").addEventListener(
     }
 );
 
+
+// PASSKEY LOGIN + CAPTCHA FIX
+
 $("passkeyLogin").onclick = async function() {
 
     if (busy) return;
@@ -629,10 +684,25 @@ $("passkeyLogin").onclick = async function() {
 
         checkPasskeySupport();
 
-        const { error } =
-            await client.auth.signInWithPasskey();
+        const captchaToken = getCaptchaToken();
+
+        const { data, error } =
+            await client.auth.signInWithPasskey({
+
+                options: {
+                    captchaToken
+                }
+
+            });
 
         if (error) throw error;
+
+        if (!data?.session) {
+
+            throw new Error(
+                "Passkey login did not create a session."
+            );
+        }
 
         $("password").value = "";
 
@@ -651,6 +721,9 @@ $("passkeyLogin").onclick = async function() {
         setBusy(false);
     }
 };
+
+
+// CREATE PASSKEY
 
 $("createPasskey").onclick = async function() {
 
@@ -683,9 +756,11 @@ $("createPasskey").onclick = async function() {
     }
 };
 
+
 function updateAccount(user) {
 
     $("authArea").hidden = !!user;
+
     $("profileArea").hidden = !user;
 
     $("playerName").textContent = user
@@ -696,6 +771,9 @@ function updateAccount(user) {
         ? "My Account"
         : "Account";
 }
+
+
+// LOGOUT
 
 $("logoutButton").onclick = async function() {
 
@@ -730,6 +808,7 @@ $("logoutButton").onclick = async function() {
         setBusy(false);
     }
 };
+
 
 client.auth.onAuthStateChange(
     (event, session) => {
