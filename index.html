@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ShadowDev's – Official Website</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
 <style>
@@ -77,28 +77,27 @@ h1 {
     text-shadow: 0 0 25px #842bc7;
 }
 
-.button {
+button, .button {
     display: inline-block;
     background: #842bc7;
     color: white;
-    padding: 16px 35px;
+    padding: 16px 25px;
     border-radius: 8px;
     text-decoration: none;
     font-weight: bold;
-    margin-top: 25px;
+    margin-top: 20px;
     transition: 0.2s;
     border: none;
     cursor: pointer;
 }
 
-.button:hover {
+button:hover, .button:hover {
     background: #a855f7;
-    box-shadow: 0 0 25px #842bc7;
 }
 
 button:disabled {
     opacity: 0.5;
-    cursor: not-allowed;
+    cursor: wait;
 }
 
 section {
@@ -131,11 +130,8 @@ section {
     flex: 1;
     background: #251338;
     border: 1px solid #49216c;
-    color: white;
+    margin: 0;
     padding: 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
 }
 
 .tab.active {
@@ -170,13 +166,19 @@ input:focus {
     width: 100%;
 }
 
+.passkey {
+    background: transparent;
+    border: 1px solid #b65cff;
+}
+
+.logout {
+    background: #a52d45;
+}
+
 .message {
     margin-top: 20px;
     line-height: 1.5;
     overflow-wrap: anywhere;
-}
-
-.error {
     color: #ff7777;
 }
 
@@ -184,7 +186,7 @@ input:focus {
     color: #8deba2;
 }
 
-.hidden {
+[hidden] {
     display: none !important;
 }
 
@@ -236,7 +238,7 @@ footer {
     </a>
 
     <a class="button" href="#account">
-        CREATE AN ACCOUNT
+        MY ACCOUNT
     </a>
 </div>
 
@@ -254,7 +256,7 @@ footer {
     <h2>NEWS</h2>
 
     <div class="panel">
-        <h3>The beginning of ShadowDev's</h3>
+        <h3>The beginning of ShadowDevs</h3>
         <p>Welcome to our official website!</p>
     </div>
 </section>
@@ -264,7 +266,7 @@ footer {
 
     <div class="panel">
         <h3>Coming soon</h3>
-        <p>The official ShadowDev's Launcher.</p>
+        <p>The official ShadowDevs Launcher.</p>
     </div>
 </section>
 
@@ -279,83 +281,97 @@ footer {
         <div id="authArea">
 
             <div class="tabs">
+
                 <button class="tab active"
                         id="loginTab"
-                        type="button"
-                        onclick="changeMode('login')">
+                        type="button">
                     Sign In
                 </button>
 
                 <button class="tab"
                         id="registerTab"
-                        type="button"
-                        onclick="changeMode('register')">
+                        type="button">
                     Create Account
                 </button>
+
             </div>
 
             <form id="authForm">
 
-                <div id="nicknameArea" class="hidden">
+                <div id="nicknameArea" hidden>
+
                     <label for="nickname">Nickname</label>
-                    <input
-                        id="nickname"
-                        type="text"
-                        minlength="3"
-                        maxlength="20"
-                        placeholder="Your nickname"
-                        autocomplete="nickname">
+
+                    <input id="nickname"
+                           type="text"
+                           minlength="3"
+                           maxlength="20"
+                           autocomplete="nickname">
+
                 </div>
 
                 <label for="email">Email</label>
 
-                <input
-                    id="email"
-                    type="email"
-                    placeholder="Your email address"
-                    autocomplete="email"
-                    required>
+                <input id="email"
+                       type="email"
+                       placeholder="Your email address"
+                       autocomplete="username"
+                       required>
 
                 <label for="password">Password</label>
 
-                <input
-                    id="password"
-                    type="password"
-                    placeholder="Your password"
-                    autocomplete="current-password"
-                    required>
+                <input id="password"
+                       type="password"
+                       placeholder="Your password"
+                       autocomplete="current-password"
+                       required>
 
                 <div class="captcha">
-                    <div
-                        class="h-captcha"
-                        data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
-                        data-theme="dark">
+
+                    <div class="h-captcha"
+                         data-sitekey="cdd23618-dc96-4198-8b50-e3b23ed2fb06"
+                         data-theme="dark">
                     </div>
+
                 </div>
 
-                <button
-                    class="button full-width"
-                    id="submitButton"
-                    type="submit">
+                <button class="full-width"
+                        id="submitButton"
+                        type="submit">
                     SIGN IN
                 </button>
 
             </form>
+
+            <button id="passkeyLogin"
+                    class="full-width passkey"
+                    type="button">
+                SIGN IN WITH PASSKEY
+            </button>
+
         </div>
 
-        <div id="profileArea" class="hidden">
+        <div id="profileArea" hidden>
 
             <h2>
                 Welcome,
-                <span id="playerName" class="purple"></span>!
+                <span id="playerName"
+                      class="purple"></span>!
             </h2>
 
             <p>You are signed in to ShadowDev's.</p>
 
-            <button
-                class="button full-width"
-                id="logoutButton"
-                type="button">
+            <h3>Account Security</h3>
+
+            <button id="createPasskey"
+                    class="full-width passkey"
+                    type="button">
+                CREATE PASSKEY
+            </button>
+
+            <button id="logoutButton"
+                    class="full-width logout"
+                    type="button">
                 SIGN OUT
             </button>
 
@@ -367,49 +383,96 @@ footer {
            aria-live="polite"></p>
 
     </div>
+
 </section>
 
 <footer>
-    © 2026 ShadowDev | All rights reserved.
+    © 2026 ShadowDevs | All rights reserved.
 </footer>
 
 <script>
 
-const SUPABASE_URL =
-    "https://isktvbehzjktseinsyza.supabase.co";
-
-const SUPABASE_KEY =
-    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
-
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+const client = supabase.createClient(
+    "https://isktvbehzjktseinsyza.supabase.co",
+    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX",
+    {
+        auth: {
+            experimental: {
+                passkey: true
+            },
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    }
 );
+
+const $ = id => document.getElementById(id);
 
 let mode = "login";
 let busy = false;
 
-const authForm = document.getElementById("authForm");
-const submitButton = document.getElementById("submitButton");
-
 function showMessage(text, success = false) {
 
-    const message = document.getElementById("message");
+    $("message").textContent = text;
 
-    message.textContent = text;
-
-    message.className = success
+    $("message").className = success
         ? "message success"
-        : "message error";
+        : "message";
+}
+
+function setBusy(value) {
+
+    busy = value;
+
+    document.querySelectorAll("button, input")
+        .forEach(element => {
+            element.disabled = value;
+        });
+
+    $("submitButton").textContent = value
+        ? "PLEASE WAIT..."
+        : mode === "register"
+            ? "CREATE ACCOUNT"
+            : "SIGN IN";
 }
 
 function resetCaptcha() {
-    if (window.hcaptcha) {
-        try {
-            window.hcaptcha.reset();
-        } catch (error) {
-            // CAPTCHA may still be loading.
-        }
+
+    try {
+        window.hcaptcha?.reset();
+    } catch (error) {}
+}
+
+function getCaptchaToken() {
+
+    if (!window.hcaptcha) {
+        throw new Error("CAPTCHA is still loading.");
+    }
+
+    const token = window.hcaptcha.getResponse();
+
+    if (!token) {
+        throw new Error("Please complete the CAPTCHA.");
+    }
+
+    return token;
+}
+
+function checkPasskeySupport() {
+
+    if (!window.isSecureContext ||
+        !window.PublicKeyCredential) {
+
+        throw new Error(
+            "Passkeys require HTTPS and a compatible browser."
+        );
+    }
+
+    if (typeof client.auth.signInWithPasskey !== "function" ||
+        typeof client.auth.registerPasskey !== "function") {
+
+        throw new Error("Passkey API is unavailable.");
     }
 }
 
@@ -421,180 +484,261 @@ function changeMode(newMode) {
 
     const registering = mode === "register";
 
-    document.getElementById("nicknameArea")
-        .classList.toggle("hidden", !registering);
+    $("nicknameArea").hidden = !registering;
+    $("nickname").required = registering;
 
-    document.getElementById("nickname").required =
-        registering;
+    $("password").minLength = registering ? 12 : 1;
 
-    document.getElementById("password").minLength =
-        registering ? 12 : 1;
+    $("password").autocomplete = registering
+        ? "new-password"
+        : "current-password";
 
-    document.getElementById("password").autocomplete =
-        registering ? "new-password" : "current-password";
+    $("loginTab").classList.toggle(
+        "active", !registering
+    );
 
-    document.getElementById("loginTab")
-        .classList.toggle("active", !registering);
+    $("registerTab").classList.toggle(
+        "active", registering
+    );
 
-    document.getElementById("registerTab")
-        .classList.toggle("active", registering);
-
-    submitButton.textContent = registering
+    $("submitButton").textContent = registering
         ? "CREATE ACCOUNT"
         : "SIGN IN";
+
+    $("passkeyLogin").hidden = registering;
 
     showMessage("");
     resetCaptcha();
 }
 
-authForm.addEventListener("submit", async function(event) {
+$("loginTab").onclick = () => changeMode("login");
 
-    event.preventDefault();
+$("registerTab").onclick = () => changeMode("register");
 
-    if (busy) return;
+$("authForm").addEventListener(
+    "submit",
+    async function(event) {
 
-    if (!window.hcaptcha) {
-        showMessage("CAPTCHA is still loading.");
-        return;
-    }
+        event.preventDefault();
 
-    let captchaToken;
+        if (busy) return;
 
-    try {
-        captchaToken = window.hcaptcha.getResponse();
-    } catch (error) {
-        showMessage("CAPTCHA is unavailable. Try again.");
-        return;
-    }
-
-    if (!captchaToken) {
-        showMessage("Please complete the CAPTCHA.");
-        return;
-    }
-
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    const nickname = document.getElementById("nickname").value.trim();
-
-    if (mode === "register" && nickname.length < 3) {
-        showMessage("Nickname must contain at least 3 characters.");
-        return;
-    }
-
-    busy = true;
-    submitButton.disabled = true;
-    submitButton.textContent = "PLEASE WAIT...";
-
-    try {
-
-        if (mode === "register") {
-
-            const { error } = await db.auth.signUp({
-                email: email,
-                password: password,
-                options: {
-                    captchaToken: captchaToken,
-                    emailRedirectTo:
-                        new URL("./", window.location.href).href,
-                    data: {
-                        nickname: nickname
-                    }
-                }
-            });
-
-            if (error) throw error;
-
-            showMessage(
-                "Check your email for a confirmation link if registration was accepted.",
-                true
-            );
-
-            document.getElementById("password").value = "";
-
-        } else {
-
-            const { error } = await db.auth.signInWithPassword({
-                email: email,
-                password: password,
-                options: {
-                    captchaToken: captchaToken
-                }
-            });
-
-            if (error) throw error;
-
-            showMessage("Successfully signed in!", true);
-
-            authForm.reset();
-        }
-
-    } catch (error) {
-
-        showMessage(
-            error.message || "Authentication failed. Try again."
-        );
-
-    } finally {
-
-        busy = false;
-        submitButton.disabled = false;
-
-        submitButton.textContent =
-            mode === "register"
-                ? "CREATE ACCOUNT"
-                : "SIGN IN";
-
-        resetCaptcha();
-    }
-});
-
-function updateAccount(user) {
-
-    document.getElementById("authArea")
-        .classList.toggle("hidden", !!user);
-
-    document.getElementById("profileArea")
-        .classList.toggle("hidden", !user);
-
-    if (user) {
-
-        document.getElementById("playerName").textContent =
-            user.user_metadata?.nickname || "Player";
-
-        document.getElementById("accountLink").textContent =
-            "My Account";
-
-    } else {
-
-        document.getElementById("accountLink").textContent =
-            "Account";
-
-        document.getElementById("playerName").textContent = "";
-    }
-}
-
-document.getElementById("logoutButton")
-    .addEventListener("click", async function() {
+        setBusy(true);
+        showMessage("");
 
         try {
 
-            const { error } = await db.auth.signOut();
+            const captchaToken = getCaptchaToken();
 
-            if (error) throw error;
+            const email = $("email").value.trim();
+            const password = $("password").value;
+            const nickname = $("nickname").value.trim();
 
-            showMessage("Successfully signed out.", true);
+            if (mode === "register") {
 
-            resetCaptcha();
+                if (nickname.length < 3 ||
+                    nickname.length > 20) {
+
+                    throw new Error(
+                        "Nickname must contain 3–20 characters."
+                    );
+                }
+
+                const { data, error } =
+                    await client.auth.signUp({
+
+                        email,
+                        password,
+
+                        options: {
+
+                            captchaToken,
+
+                            emailRedirectTo:
+                                new URL(
+                                    "./",
+                                    window.location.href
+                                ).href,
+
+                            data: {
+                                nickname
+                            }
+                        }
+                    });
+
+                if (error) throw error;
+
+                if (data.session) {
+
+                    showMessage(
+                        "Account created successfully!",
+                        true
+                    );
+
+                } else {
+
+                    showMessage(
+                        "If registration was accepted, check your email for a confirmation link.",
+                        true
+                    );
+                }
+
+            } else {
+
+                const { error } =
+                    await client.auth.signInWithPassword({
+
+                        email,
+                        password,
+
+                        options: {
+                            captchaToken
+                        }
+                    });
+
+                if (error) throw error;
+
+                showMessage(
+                    "Successfully signed in!",
+                    true
+                );
+            }
+
+            $("password").value = "";
 
         } catch (error) {
 
-            showMessage(error.message || "Sign out failed.");
-        }
-    });
+            showMessage(error.message);
 
-db.auth.onAuthStateChange((event, session) => {
-    updateAccount(session?.user || null);
-});
+        } finally {
+
+            resetCaptcha();
+            setBusy(false);
+        }
+    }
+);
+
+$("passkeyLogin").onclick = async function() {
+
+    if (busy) return;
+
+    setBusy(true);
+    showMessage("");
+
+    try {
+
+        checkPasskeySupport();
+
+        const { error } =
+            await client.auth.signInWithPasskey();
+
+        if (error) throw error;
+
+        $("password").value = "";
+
+        showMessage(
+            "Successfully signed in with Passkey!",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    } finally {
+
+        resetCaptcha();
+        setBusy(false);
+    }
+};
+
+$("createPasskey").onclick = async function() {
+
+    if (busy) return;
+
+    setBusy(true);
+    showMessage("");
+
+    try {
+
+        checkPasskeySupport();
+
+        const { error } =
+            await client.auth.registerPasskey();
+
+        if (error) throw error;
+
+        showMessage(
+            "PASSKEY CREATED SUCCESSFULLY!",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    } finally {
+
+        setBusy(false);
+    }
+};
+
+function updateAccount(user) {
+
+    $("authArea").hidden = !!user;
+    $("profileArea").hidden = !user;
+
+    $("playerName").textContent = user
+        ? user.user_metadata?.nickname || "Player"
+        : "";
+
+    $("accountLink").textContent = user
+        ? "My Account"
+        : "Account";
+}
+
+$("logoutButton").onclick = async function() {
+
+    if (busy) return;
+
+    setBusy(true);
+
+    try {
+
+        const { error } =
+            await client.auth.signOut({
+                scope: "local"
+            });
+
+        if (error) throw error;
+
+        $("authForm").reset();
+
+        resetCaptcha();
+
+        showMessage(
+            "Successfully signed out.",
+            true
+        );
+
+    } catch (error) {
+
+        showMessage(error.message);
+
+    } finally {
+
+        setBusy(false);
+    }
+};
+
+client.auth.onAuthStateChange(
+    (event, session) => {
+
+        updateAccount(
+            session?.user || null
+        );
+    }
+);
 
 </script>
 
