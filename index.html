@@ -4,12 +4,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShadowDev's – Official Website</title>
+<title>ShadowDev's Shooter – Official Website</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
 <style>
+:root {
+    --bg: #09060f;
+    --panel: #170d25;
+    --border: #49216c;
+    --purple: #842bc7;
+    --accent: #b65cff;
+    --muted: #bdb2ca;
+    --green: #8deba2;
+    --red: #ff7777;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -21,14 +32,15 @@ html {
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #09060f;
+    background: var(--bg);
     color: white;
+    line-height: 1.5;
 }
 
 header {
     background: #130b20;
     padding: 22px 5%;
-    border-bottom: 2px solid #842bc7;
+    border-bottom: 2px solid var(--purple);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -39,7 +51,8 @@ header {
 .logo {
     font-size: 26px;
     font-weight: bold;
-    color: #b65cff;
+    color: var(--accent);
+    letter-spacing: 1px;
 }
 
 nav {
@@ -54,7 +67,7 @@ nav a {
 }
 
 nav a:hover {
-    color: #b65cff;
+    color: var(--accent);
 }
 
 .hero {
@@ -73,13 +86,13 @@ h1 {
 }
 
 .purple {
-    color: #b65cff;
-    text-shadow: 0 0 25px #842bc7;
+    color: var(--accent);
+    text-shadow: 0 0 25px var(--purple);
 }
 
 button, .button {
     display: inline-block;
-    background: #842bc7;
+    background: var(--purple);
     color: white;
     padding: 16px 25px;
     border-radius: 8px;
@@ -100,13 +113,20 @@ button:disabled {
     cursor: wait;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
 section {
     padding: 50px 8%;
 }
 
 .panel {
-    background: #170d25;
-    border: 1px solid #49216c;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 30px;
 }
@@ -129,13 +149,13 @@ section {
 .tab {
     flex: 1;
     background: #251338;
-    border: 1px solid #49216c;
+    border: 1px solid var(--border);
     margin: 0;
     padding: 14px;
 }
 
 .tab.active {
-    background: #842bc7;
+    background: var(--purple);
 }
 
 label {
@@ -145,8 +165,8 @@ label {
 
 input {
     width: 100%;
-    background: #09060f;
-    border: 1px solid #49216c;
+    background: var(--bg);
+    border: 1px solid var(--border);
     color: white;
     padding: 14px;
     border-radius: 8px;
@@ -154,7 +174,7 @@ input {
 }
 
 input:focus {
-    outline: 2px solid #b65cff;
+    outline: 2px solid var(--accent);
 }
 
 .captcha {
@@ -168,7 +188,7 @@ input:focus {
 
 .passkey {
     background: transparent;
-    border: 1px solid #b65cff;
+    border: 1px solid var(--accent);
 }
 
 .github {
@@ -196,11 +216,11 @@ input:focus {
     margin-top: 20px;
     line-height: 1.5;
     overflow-wrap: anywhere;
-    color: #ff7777;
+    color: var(--red);
 }
 
 .success {
-    color: #8deba2;
+    color: var(--green);
 }
 
 .hint {
@@ -223,7 +243,129 @@ input:focus {
     content: "";
     flex: 1;
     height: 1px;
-    background: #49216c;
+    background: var(--border);
+}
+
+/* ANNOUNCEMENTS */
+
+.news-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.news-heading h2 {
+    margin: 0;
+}
+
+.refresh-news {
+    margin: 0;
+    padding: 10px 18px;
+    background: transparent;
+    border: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.news-list {
+    display: grid;
+    gap: 18px;
+}
+
+.news-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color .2s;
+}
+
+.news-card:hover {
+    border-color: var(--accent);
+}
+
+.news-card.pinned {
+    border-color: var(--accent);
+    background: linear-gradient(
+        135deg,
+        #241038,
+        var(--panel)
+    );
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.news-category {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 5px 10px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+}
+
+.category-news {
+    color: #b65cff;
+}
+
+.category-update {
+    color: #60a5fa;
+}
+
+.category-maintenance {
+    color: #ffd000;
+}
+
+.category-event {
+    color: #8deba2;
+}
+
+.category-important {
+    color: #ff7777;
+}
+
+.news-pin {
+    color: #d7a8ff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.news-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.news-title {
+    font-size: clamp(20px, 3vw, 28px);
+    margin: 10px 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.news-content {
+    color: #e5ddec;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.news-status {
+    color: var(--muted);
+    text-align: center;
+    padding: 20px;
+}
+
+.news-error {
+    color: var(--red);
 }
 
 [hidden] {
@@ -234,7 +376,7 @@ footer {
     text-align: center;
     padding: 30px;
     color: #999;
-    border-top: 1px solid #49216c;
+    border-top: 1px solid var(--border);
 }
 
 @media (max-width: 480px) {
@@ -242,12 +384,16 @@ footer {
         padding: 30px 12px;
     }
 
-    .panel {
+    .panel, .news-card {
         padding: 18px;
     }
 
     .hero {
         padding: 80px 15px;
+    }
+
+    nav {
+        gap: 14px;
     }
 }
 </style>
@@ -257,7 +403,7 @@ footer {
 
 <header>
 
-    <div class="logo">SHADOWDEV'S</div>
+    <div class="logo">SHADOWDEV</div>
 
     <nav>
         <a href="#">Home</a>
@@ -268,6 +414,8 @@ footer {
     </nav>
 
 </header>
+
+<!-- HERO -->
 
 <div class="hero">
 
@@ -286,6 +434,8 @@ footer {
 
 </div>
 
+<!-- GAMES -->
+
 <section id="games">
 
     <h2>OUR GAMES</h2>
@@ -298,32 +448,54 @@ footer {
 
 </section>
 
+<!-- DYNAMIC ANNOUNCEMENTS -->
+
 <section id="news">
 
-    <h2>NEWS</h2>
+    <div class="news-heading">
 
-    <div class="panel">
-        <h3>The beginning of ShadowDevs</h3>
-        <p>Welcome to our official website!</p>
+        <h2>NEWS & ANNOUNCEMENTS</h2>
+
+        <button id="refreshNews"
+                class="refresh-news"
+                type="button">
+            REFRESH
+        </button>
+
+    </div>
+
+    <div id="newsList"
+         class="news-list"
+         aria-live="polite">
+    </div>
+
+    <div id="newsStatus"
+         class="panel news-status"
+         role="status">
+        Loading announcements...
     </div>
 
 </section>
+
+<!-- LAUNCHER -->
 
 <section id="launcher">
 
-    <h2>SHADOWDEV'S LAUNCHER</h2>
+    <h2>SHADOWDEV LAUNCHER</h2>
 
     <div class="panel">
         <h3>Coming soon</h3>
-        <p>The official ShadowDevs Launcher.</p>
+        <p>The official ShadowDev Launcher.</p>
     </div>
 
 </section>
+
+<!-- ACCOUNT -->
 
 <section id="account">
 
     <h2 class="account-title">
-        SHADOWDEV'S ACCOUNT
+        SHADOWDEV ACCOUNT
     </h2>
 
     <div class="panel account-panel">
@@ -423,6 +595,8 @@ footer {
 
         </div>
 
+        <!-- PLAYER PROFILE -->
+
         <div id="profileArea" hidden>
 
             <h2>
@@ -431,7 +605,7 @@ footer {
                       class="purple"></span>!
             </h2>
 
-            <p>You are signed in to ShadowDev's.</p>
+            <p>You are signed in to ShadowDev.</p>
 
             <p>
                 Account provider:
@@ -464,17 +638,26 @@ footer {
 </section>
 
 <footer>
-    © 2026 ShadowDevs | All rights reserved.
+    © 2026 ShadowDev | All rights reserved.
 </footer>
 
 <script>
+"use strict";
+
+// CONFIGURATION
 
 const SITE_URL =
     "https://shadowdev74.github.io/ShadowDev-s-Shooter/";
 
+const SUPABASE_URL =
+    "https://isktvbehzjktseinsyza.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX";
+
 const client = supabase.createClient(
-    "https://isktvbehzjktseinsyza.supabase.co",
-    "sb_publishable_uf1pUP6itzEg15FJc8ciKw_M0r5MMHX",
+    SUPABASE_URL,
+    SUPABASE_KEY,
     {
         auth: {
             experimental: {
@@ -492,6 +675,208 @@ const $ = id => document.getElementById(id);
 
 let mode = "login";
 let busy = false;
+let newsBusy = false;
+
+const NEWS_CATEGORIES = {
+    news: "NEWS",
+    update: "UPDATE",
+    maintenance: "MAINTENANCE",
+    event: "EVENT",
+    important: "IMPORTANT"
+};
+
+// SAFE ELEMENT CREATION
+
+function createElement(tag, text = "", className = "") {
+
+    const node = document.createElement(tag);
+
+    node.textContent = String(text ?? "");
+    node.className = className;
+
+    return node;
+}
+
+// ANNOUNCEMENTS
+
+function formatNewsDate(value) {
+
+    if (!value) return "";
+
+    const parsed = new Date(value);
+
+    if (Number.isNaN(parsed.getTime())) return "";
+
+    return parsed.toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function renderAnnouncement(post) {
+
+    const category =
+        Object.hasOwn(NEWS_CATEGORIES, post.category)
+            ? post.category
+            : "news";
+
+    const card = createElement(
+        "article",
+        "",
+        post.pinned
+            ? "news-card pinned"
+            : "news-card"
+    );
+
+    const meta = createElement(
+        "div",
+        "",
+        "news-meta"
+    );
+
+    const categoryLabel = createElement(
+        "span",
+        NEWS_CATEGORIES[category],
+        "news-category category-" + category
+    );
+
+    meta.appendChild(categoryLabel);
+
+    if (post.pinned) {
+
+        meta.appendChild(
+            createElement(
+                "span",
+                "PINNED",
+                "news-pin"
+            )
+        );
+    }
+
+    meta.appendChild(
+        createElement(
+            "span",
+            formatNewsDate(post.published_at),
+            "news-date"
+        )
+    );
+
+    card.appendChild(meta);
+
+    card.appendChild(
+        createElement(
+            "h3",
+            post.title,
+            "news-title"
+        )
+    );
+
+    card.appendChild(
+        createElement(
+            "div",
+            post.content,
+            "news-content"
+        )
+    );
+
+    return card;
+}
+
+async function loadAnnouncements() {
+
+    if (newsBusy) return;
+
+    newsBusy = true;
+
+    $("refreshNews").disabled = true;
+    $("refreshNews").textContent = "LOADING...";
+
+    try {
+
+        const { data, error } =
+            await client.rpc("get_announcements");
+
+        if (error) throw error;
+
+        const posts = Array.isArray(data)
+            ? data
+            : [];
+
+        const fragment =
+            document.createDocumentFragment();
+
+        for (const post of posts) {
+
+            fragment.appendChild(
+                renderAnnouncement(post)
+            );
+        }
+
+        $("newsList").replaceChildren(fragment);
+
+        $("newsStatus").className =
+            "panel news-status";
+
+        $("newsStatus").hidden =
+            posts.length > 0;
+
+        $("newsStatus").textContent =
+            posts.length === 0
+                ? "No announcements yet. Stay tuned!"
+                : "";
+
+    } catch (error) {
+
+        $("newsList").replaceChildren();
+
+        $("newsStatus").hidden = false;
+
+        $("newsStatus").className =
+            "panel news-status news-error";
+
+        $("newsStatus").textContent =
+            "Announcements are temporarily unavailable. Please try again.";
+
+        console.error(
+            "Announcements error:",
+            error.message
+        );
+
+    } finally {
+
+        newsBusy = false;
+
+        $("refreshNews").disabled = false;
+        $("refreshNews").textContent = "REFRESH";
+    }
+}
+
+$("refreshNews").onclick = loadAnnouncements;
+
+// Automatically refresh every 30 seconds.
+
+setInterval(() => {
+
+    if (!document.hidden) {
+        loadAnnouncements();
+    }
+
+}, 30000);
+
+// Refresh when the visitor returns to the page.
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (!document.hidden) {
+            loadAnnouncements();
+        }
+    }
+);
+
+// ACCOUNT MESSAGES
 
 function showMessage(text, success = false) {
 
@@ -506,10 +891,12 @@ function setBusy(value) {
 
     busy = value;
 
-    document.querySelectorAll("button, input")
-        .forEach(element => {
-            element.disabled = value;
-        });
+    document.querySelectorAll(
+        "#account button, #account input"
+    ).forEach(element => {
+
+        element.disabled = value;
+    });
 
     $("submitButton").textContent = value
         ? "PLEASE WAIT..."
@@ -530,6 +917,7 @@ function getCaptchaToken() {
     const token = window.hcaptcha?.getResponse();
 
     if (!token) {
+
         throw new Error(
             "Please complete the CAPTCHA first."
         );
@@ -540,8 +928,10 @@ function getCaptchaToken() {
 
 function checkPasskeySupport() {
 
-    if (!window.isSecureContext ||
-        !window.PublicKeyCredential) {
+    if (
+        !window.isSecureContext ||
+        !window.PublicKeyCredential
+    ) {
 
         throw new Error(
             "Passkeys require a compatible browser."
@@ -552,9 +942,14 @@ function checkPasskeySupport() {
         typeof client.auth.signInWithPasskey !== "function" ||
         typeof client.auth.registerPasskey !== "function"
     ) {
-        throw new Error("Passkey API unavailable.");
+
+        throw new Error(
+            "Passkey API unavailable."
+        );
     }
 }
+
+// LOGIN / REGISTER TABS
 
 function changeMode(newMode) {
 
@@ -592,10 +987,11 @@ function changeMode(newMode) {
     resetCaptcha();
 }
 
-$("loginTab").onclick = () => changeMode("login");
+$("loginTab").onclick =
+    () => changeMode("login");
 
-$("registerTab").onclick = () => changeMode("register");
-
+$("registerTab").onclick =
+    () => changeMode("register");
 
 // EMAIL AUTHENTICATION
 
@@ -612,16 +1008,24 @@ $("authForm").addEventListener(
 
         try {
 
-            const captchaToken = getCaptchaToken();
+            const captchaToken =
+                getCaptchaToken();
 
-            const email = $("email").value.trim();
-            const password = $("password").value;
-            const nickname = $("nickname").value.trim();
+            const email =
+                $("email").value.trim();
+
+            const password =
+                $("password").value;
+
+            const nickname =
+                $("nickname").value.trim();
 
             if (mode === "register") {
 
-                if (nickname.length < 3 ||
-                    nickname.length > 20) {
+                if (
+                    nickname.length < 3 ||
+                    nickname.length > 20
+                ) {
 
                     throw new Error(
                         "Nickname must contain 3–20 characters."
@@ -687,7 +1091,6 @@ $("authForm").addEventListener(
     }
 );
 
-
 // GITHUB OAUTH
 
 $("githubLogin").onclick = async function() {
@@ -695,7 +1098,11 @@ $("githubLogin").onclick = async function() {
     if (busy) return;
 
     setBusy(true);
-    showMessage("Redirecting to GitHub...", true);
+
+    showMessage(
+        "Redirecting to GitHub...",
+        true
+    );
 
     try {
 
@@ -718,7 +1125,6 @@ $("githubLogin").onclick = async function() {
     }
 };
 
-
 // PASSKEY LOGIN
 
 $("passkeyLogin").onclick = async function() {
@@ -732,7 +1138,8 @@ $("passkeyLogin").onclick = async function() {
 
         checkPasskeySupport();
 
-        const captchaToken = getCaptchaToken();
+        const captchaToken =
+            getCaptchaToken();
 
         const { data, error } =
             await client.auth.signInWithPasskey({
@@ -745,7 +1152,10 @@ $("passkeyLogin").onclick = async function() {
         if (error) throw error;
 
         if (!data?.session) {
-            throw new Error("No session created.");
+
+            throw new Error(
+                "No session created."
+            );
         }
 
         showMessage(
@@ -763,7 +1173,6 @@ $("passkeyLogin").onclick = async function() {
         setBusy(false);
     }
 };
-
 
 // CREATE PASSKEY
 
@@ -798,7 +1207,6 @@ $("createPasskey").onclick = async function() {
     }
 };
 
-
 // ACCOUNT PROFILE
 
 function updateAccount(user) {
@@ -821,7 +1229,6 @@ function updateAccount(user) {
         ? "My Account"
         : "Account";
 }
-
 
 // LOGOUT
 
@@ -859,6 +1266,7 @@ $("logoutButton").onclick = async function() {
     }
 };
 
+// AUTH STATE
 
 client.auth.onAuthStateChange(
     (event, session) => {
@@ -868,7 +1276,6 @@ client.auth.onAuthStateChange(
         );
     }
 );
-
 
 // OAUTH ERROR HANDLING
 
@@ -885,8 +1292,13 @@ const oauthError =
     hashParams.get("error_description");
 
 if (oauthError) {
+
     showMessage(oauthError);
 }
+
+// INITIAL LOAD
+
+loadAnnouncements();
 
 </script>
 
